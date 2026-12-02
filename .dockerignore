@@ -1,0 +1,27 @@
+# Allow list: nothing enters the image unless it is named here.
+*
+!app
+!bootstrap
+!config
+!database
+!docker
+!public
+!resources
+!routes
+!artisan
+!composer.json
+!composer.lock
+!package.json
+!package-lock.json
+!.npmrc
+!postcss.config.js
+!tailwind.config.js
+!vite.config.js
+
+# Local and generated files inside the allowed folders.
+**/.env*
+bootstrap/cache/*
+database/*.sqlite*
+public/build
+public/hot
+public/storage
