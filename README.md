@@ -3,7 +3,8 @@
 A take-home assessment: an image generation app on the simulated
 [Pixelforge API](https://pixelforge.promptedit.dev/docs), built with Laravel, Inertia and Vue.
 
-**Live app:** not deployed yet.
+**Live app:** <https://image-studio-vtni.onrender.com>. It runs on a free host that sleeps when idle, so the first
+request can take 50 seconds or more.
 
 ## What was asked, and how it is covered
 
@@ -17,7 +18,7 @@ The requirements below are summarised in my own words.
 | Failed generations cost nothing | No ledger entry, zero price |
 | History with live status, estimated and actual cost, and the image | History page, refreshing while anything is unfinished |
 | Verify webhooks; cope with duplicate and out-of-order events | Signature check, unique event id, forward-only state machine |
-| Deploy publicly | Pending |
+| Deploy publicly | Render, one Docker container with Postgres |
 
 The stretch goals (admin report, credit balances) are not built.
 
@@ -146,8 +147,10 @@ settings override `.env` and shell variables.
 - In Docker with a temporary Postgres 18 database: the image builds, migrations run, the health page responds,
   forwarded HTTPS produces HTTPS links, a forged forwarded host is ignored, a scheduled sync runs, its
   "needs review" warning reaches the container logs, and the container stops cleanly.
-- Not yet checked: real webhook deliveries, generations created and charged on Postgres, two requests waiting
-  on the same row lock (SQLite, used by the tests, does not lock rows) and the deployed app.
+- On the deployed app: one successful generation, one `[fail]` generation (not charged) and one `[duplicate]`
+  generation (charged once), with real webhook deliveries accepted and an unsigned request refused. The two
+  charges matched Pixelforge's usage total plus 25%, shown to six decimals.
+- Not yet checked: two requests waiting on the same row lock (SQLite, used by the tests, does not lock rows).
 
 ## Known limitations
 
